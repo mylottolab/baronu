@@ -153,6 +153,8 @@ const IOS_BUNDLE = 'com.weaveapp.alias';
 const ALT_BUNDLE = 'com.weaveapp.baronu';
 /* 🔴 2026-11-19 — 와파 WAFA 앱(com.weaveapp.wafa)도 같은 서버를 씁니다. 바로너 번호도 아니면 와파 앱 번호로 한 번 더 */
 const WAFA_BUNDLE = 'com.weaveapp.wafa';
+/* 🔴 2026-12-02 — 폰플러스원 앱(com.weaveapp.phoneplusone)도 같은 서버를 씁니다. 와파 번호도 아니면 폰플러스원 앱 번호로 한 번 더 */
+const PPO_BUNDLE = 'com.weaveapp.phoneplusone';
 
 /* 아이폰 "전화용 기기 번호" 는 16진수 64자입니다. Firebase 번호는 ':' 가 들어 있어 구별됩니다. */
 function isVoipToken(r: any): boolean {
@@ -232,6 +234,9 @@ async function sendVoip(jwt: string, token: string, data: any, sandbox = false, 
     }
     if (res.status === 400 && out && out.reason === 'DeviceTokenNotForTopic' && topic === ALT_BUNDLE) {
       return await sendVoip(jwt, token, data, sandbox, WAFA_BUNDLE);
+    }
+    if (res.status === 400 && out && out.reason === 'DeviceTokenNotForTopic' && topic === WAFA_BUNDLE) {
+      return await sendVoip(jwt, token, data, sandbox, PPO_BUNDLE);
     }
   }
   return { ok: res.ok, status: res.status, out: out };
