@@ -40,6 +40,22 @@
     var me = host.querySelector('#meBtn');
     if (me) { box.style.marginLeft = '0'; host.insertBefore(box, me); me.style.marginLeft = '6px'; }
     else host.appendChild(box);
+    /* 🔴 2026-12-08 첫 화면 위쪽에 [로그인] / [로그아웃] 도 — 처음 온 분이 ⚙ 나 안을 찾지 않아도 */
+    var page = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+    if (['index.html', 'nureum_home_dial.html'].indexOf(page) < 0) return;
+    var ac = mk('', function(){}, ''); ac.hidden = true; ac.setAttribute('data-noi18n', '1'); ac.style.whiteSpace = 'nowrap';
+    box.appendChild(ac);
+    (async function(){
+      var s = null; try { s = (await AL.sb.auth.getSession()).data.session; } catch (e) {}
+      ac.textContent = s ? (EN ? 'Log out' : '로그아웃') : (EN ? 'Log in' : '로그인');
+      ac.setAttribute('aria-label', ac.textContent);
+      ac.onclick = function(){
+        if (s) { if (window.NU && NU.logout) NU.logout(s.user); else if (confirm(AL.t('outAsk'))) AL.signOut(); }   /* 가입 없이 쓰는 계정은 NU.logout 이 한 번 더 묻습니다 */
+        else location.href = (window.NU && NU.loginUrl) ? NU.loginUrl(false) : 'alias_auth.html?next=' + encodeURIComponent(page);
+      };
+      ac.hidden = false;
+    })();
+    if (me && window.innerWidth < 400) { me.textContent = '⚙'; me.style.padding = '0'; me.style.width = '40px'; me.style.height = '40px'; }   // 좁은 폰: ⚙ 나 → ⚙
   };
   function addCtl(){ BN.controls(document.querySelector('.nu-top')); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addCtl); else addCtl();
