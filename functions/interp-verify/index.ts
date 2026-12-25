@@ -10,7 +10,7 @@
 //   같은 결제는 한 번만 들어갑니다(ref = google:<주문번호> / apple:<거래번호>).
 //
 //   상품 번호: <앱>_interp30 · <앱>_interp60
-//     앱 = wafa · burum · baronu · aliascall · baroka · dantok · dangol
+//     앱 = wafa · burum · baronu · aliascall · baroka · dantok · dangol · up(중고폰 부활)
 //   넣는 시간은 interp_products 표(interp30 = 1800초, interp60 = 3600초)에서 읽습니다.
 //
 //   ⚠ Verify JWT 켜 둡니다(로그인한 손님이 부릅니다).
@@ -30,6 +30,7 @@ const APPS: Record<string, { android: string; ios: string }> = {
   baroka:    { android: 'com.weaveapp.baroka',    ios: 'com.weaveapp.baroka' },
   dantok:    { android: 'com.weaveapp.dantok',    ios: 'com.weaveapp.dantok' },
   dangol:    { android: 'com.weaveapp.dangol',    ios: 'com.weaveapp.dangol' },
+  up:        { android: 'com.weaveapp.usedphone', ios: 'com.weaveapp.usedphone' },   // 🌱 2026-12-26 중고폰 부활 (up_interp30)
 };
 
 const CORS = {
